@@ -1,25 +1,33 @@
+
+
+from IPython.display import display, HTML
+
+html_code = r"""
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>بث تيك توك - تفاعل البقرة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>البقرة الحزينة LIVE</title>
+
 <style>
-  * { box-sizing: border-box; }
-  body {
+* { box-sizing: border-box; }
+
+body {
     margin: 0;
     padding: 0;
-    background-color: #121212;
-    color: #ffffff;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    overflow: hidden;
-  }
-  .stream-container {
-    width: 100vw;
+}
+
+.stream-container {
+    width: 100%;
     height: 100vh;
     max-width: 450px;
     background: #181818;
@@ -27,65 +35,71 @@
     flex-direction: column;
     justify-content: space-between;
     position: relative;
-    box-shadow: 0 0 20px rgba(0,0,0,0.8);
-  }
-  .header-status {
+    box-shadow: 0 0 20px rgba(0,0,0,.8);
+}
+
+.header-status {
     padding: 15px;
-    background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
     text-align: center;
-    z-index: 10;
-  }
-  .current-status {
+    background: linear-gradient(
+        180deg, rgba(0,0,0,.8), transparent
+    );
+}
+
+.current-status {
     font-size: 20px;
     font-weight: bold;
     color: #FFD700;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-    margin-bottom: 5px;
-  }
-  .gift-toast {
+    margin-bottom: 8px;
+}
+
+.gift-toast {
     font-size: 14px;
     color: #FF4081;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0,0,0,.6);
     padding: 6px 12px;
     border-radius: 20px;
     display: inline-block;
     font-weight: bold;
-    border: 1px solid rgba(255,64,129,0.3);
-  }
-  .display-area {
+}
+
+.display-area {
     flex-grow: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
     padding: 10px;
-  }
-  .cow-view {
+    min-height: 0;
+}
+
+.cow-view {
     width: 100%;
     max-height: 55vh;
     object-fit: contain;
     border-radius: 16px;
-    transition: transform 0.2s ease;
-  }
-  .gifts-panel {
+}
+
+.gifts-panel {
     background: #1f1f1f;
     border-top: 1px solid #2d2d2d;
     padding: 14px;
     border-radius: 24px 24px 0 0;
-    z-index: 10;
-  }
-  .panel-title {
+}
+
+.panel-title {
     font-size: 13px;
     color: #999;
     margin-bottom: 10px;
     text-align: center;
-  }
-  .grid-gifts {
+}
+
+.grid-gifts {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-  }
-  .gift-btn {
+}
+
+.gift-btn {
     background: #282828;
     border: 1px solid #3a3a3a;
     color: white;
@@ -95,119 +109,199 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    transition: all 0.15s ease;
+    transition: all .15s ease;
     text-align: right;
-  }
-  .gift-btn:active {
-    transform: scale(0.96);
-    background: #333333;
+}
+
+.gift-btn:active {
+    transform: scale(.96);
+    background: #333;
     border-color: #FF4081;
-  }
-  .gift-btn.full-width {
+}
+
+.gift-btn.full-width {
     grid-column: span 2;
     justify-content: center;
-  }
-  .gift-icon {
+}
+
+.gift-icon {
     font-size: 24px;
     width: 36px;
     text-align: center;
-  }
-  .gift-details {
+}
+
+.gift-details {
     display: flex;
     flex-direction: column;
-  }
-  .gift-name {
+}
+
+.gift-name {
     font-size: 13px;
     font-weight: bold;
-  }
-  .gift-price {
+}
+
+.gift-price {
     font-size: 11px;
     color: #FFB300;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
+}
 </style>
 </head>
+
 <body>
 
 <div class="stream-container">
-  <div class="header-status">
-    <div id="status-title" class="current-status">البقرة تبكي حزينة في الكوخ 😢</div>
-    <div id="gift-alert" class="gift-toast">انتظار هدية من المتابعين...</div>
-  </div>
 
-  <div class="display-area">
-    <img id="cow-image" class="cow-view" src="https://ibb.co/hJVZxg0b">
-  </div>
-
-  <div class="gifts-panel">
-    <div class="panel-title">تفاعل مع البث المباشر بإرسال الهدايا</div>
-    <div class="grid-gifts">
-      <button class="gift-btn" onclick="triggerReaction('rose''https://ibb.co/GQ3fXg8Z'>
-        <span class="gift-icon">🌹</span>
-        <div class="gift-details">
-          <span class="gift-name">واكلها ورود</span>
-          <span class="gift-price">1 🪙</span>
+    <div class="header-status">
+        <div id="status-title" class="current-status">
+            البقرة تبكي حزينة في الكوخ 😢
         </div>
-      </button>
 
-      <button class="gift-btn" onclick="triggerReaction('hay''https://ibb.co/JR4gQR8n'>
-        <span class="gift-icon">🌾</span>
-        <div class="gift-details">
-          <span class="gift-name">اسكب عليها قش</span>
-          <span class="gift-price">5 🪙</span>
+        <div id="gift-alert" class="gift-toast">
+            انتظار هدية من المتابعين...
         </div>
-      </button>
-
-      <button class="gift-btn" onclick="triggerReaction('tissue''https://ibb.co/fVjNfYV7'>
-        <span class="gift-icon">🧻</span>
-        <div class="gift-details">
-          <span class="gift-name">امسح دموعها</span>
-          <span class="gift-price">30 🪙</span>
-        </div>
-      </button>
-
-      <button class="gift-btn" onclick="triggerReaction('crown''https://ibb.co/Q7BMDrLc'>
-        <span class="gift-icon">👑</span>
-        <div class="gift-details">
-          <span class="gift-name">ضع لها تاج</span>
-          <span class="gift-price">99 🪙</span>
-        </div>
-      </button>
-
-      <button class="gift-btn full-width" onclick="triggerReaction('handshake''https://ibb.co/nsy00Wyj'>
-        <span class="gift-icon">🤝</span>
-        <div class="gift-details">
-          <span class="gift-name">اجعلها تصافحك</span>
-          <span class="gift-price">299 🪙</span>
-        </div>
-      </button>
     </div>
-  </div>
+
+    <div class="display-area">
+        <img id="cow-image"
+             class="cow-view"
+             src="https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyaWxuZWF4anVlcmMxbHozeGJ1aXN1M3hjd2w2cTFuZDhtanljMXp2aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/SflYndnG8m5TDfZy84/giphy.gif">
+    </div>
+
+    <div class="gifts-panel">
+
+        <div class="panel-title">
+            🎁 تفاعل مع البث المباشر بإرسال الهدايا
+        </div>
+
+        <div class="grid-gifts">
+
+            <button class="gift-btn" onclick="triggerReaction('rose')">
+                <span class="gift-icon">🌹</span>
+                <div class="gift-details">
+                    <span class="gift-name">أطعمها الورود</span>
+                    <span class="gift-price">1 🪙</span>
+                </div>
+            </button>
+
+            <button class="gift-btn" onclick="triggerReaction('hay')">
+                <span class="gift-icon">🌾</span>
+                <div class="gift-details">
+                    <span class="gift-name">اسكب عليها القش</span>
+                    <span class="gift-price">5 🪙</span>
+                </div>
+            </button>
+
+            <button class="gift-btn" onclick="triggerReaction('tissue')">
+                <span class="gift-icon">🧻</span>
+                <div class="gift-details">
+                    <span class="gift-name">امسح دموعها</span>
+                    <span class="gift-price">30 🪙</span>
+                </div>
+            </button>
+
+            <button class="gift-btn" onclick="triggerReaction('crown')">
+                <span class="gift-icon">👑</span>
+                <div class="gift-details">
+                    <span class="gift-name">ضع لها تاجاً</span>
+                    <span class="gift-price">99 🪙</span>
+                </div>
+            </button>
+
+            <button class="gift-btn full-width"
+                    onclick="triggerReaction('handshake')">
+                <span class="gift-icon">🤝</span>
+                <div class="gift-details">
+                    <span class="gift-name">اجعلها تصافحك</span>
+                    <span class="gift-price">299 🪙</span>
+                </div>
+            </button>
+
+        </div>
+    </div>
 </div>
 
 <script>
-  let timer = null;
-  const statusEl = document.getElementById('status-title');
-  const alertEl = document.getElementById('gift-alert');
-  const imgEl = document.getElementById('cow-image');
-  const defaultCow = "https://i.ibb.co/hJVZxg0b";
 
-  function triggerReaction(giftKey, reactionText, imgUrl, giftName) {
-    if (timer) clearTimeout(timer);
+let timer = null;
 
-    statusEl.textContent = reactionText;
-    alertEl.textContent = `شكرًا على هدية: ${giftName}! ✨`;
-    imgEl.src = imgUrl;
+const statusEl = document.getElementById("status-title");
+const alertEl = document.getElementById("gift-alert");
+const imgEl = document.getElementById("cow-image");
 
-    timer = setTimeout(() => {
-      statusEl.textContent = "البقرة تبكي حزينة في الكوخ 😢";
-      alertEl.textContent = "انتظار هدية من المتابعين...";
-      imgEl.src = defaultCow;
-    }, 2000);
-  }
+const defaultCow =
+"https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyaWxuZWF4anVlcmMxbHozeGJ1aXN1M3hjd2w2cTFuZDhtanljMXp2aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/SflYndnG8m5TDfZy84/giphy.gif";
+
+const gifts = {
+
+    rose: {
+        name: "الورود",
+        reaction: "البقرة سعيدة بالورود! 😍",
+        image: "https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUydGgzOWt5eDVlYnBwbWJ2YzRxbWpteTRrOTVvbWJwanFlZHg1aHQwayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/S0U1X3qrYBHmfneDag/giphy.gif"
+    },
+
+    hay: {
+        name: "القش",
+        reaction: "البقرة يسقط عليها القش! 🐮",
+        image: "https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUydmxla2gzMHl3YTlrb2dicXdkOWdwZGl2MHA4cnl1d2Q0bnZ5ZTR2aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xuZdwAMOU2k3jma8LA/giphy.gif"
+    },
+
+    tissue: {
+        name: "مسح الدموع",
+        reaction: "البقرة توقفت عن البكاء! ❤️",
+        image: "https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUydGV1OWVhbHh6NjdreW15ejQzbTR4bnJwaTBqdXhzdXE3dWUxZ2FvayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lkUeZav8BhV2wneNTg/giphy.gif"
+    },
+
+    crown: {
+        name: "التاج",
+        reaction: "أصبحت البقرة ملكة! 👑",
+        image: "https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUycjB3MHBqMHJodTFhZGJ0ZDFoZm4yNGMzYXZweTU1ZWRmMGN0ODNyYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9zPmsB17Gd7vwMZhsG/giphy.gif"
+    },
+
+    handshake: {
+        name: "المصافحة",
+        reaction: "البقرة تصافحك بسعادة! 🥰",
+        image: "https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyaHp3NDFzcGFybGFsZmZsNmQwOTdiaTFpdHA0cjl5dHlyMnpiN2w0eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/uJHsZEeSRpvcCEmXxn/giphy.gif"
+    }
+
+};
+
+function resetGame() {
+
+    statusEl.textContent =
+    "البقرة تبكي حزينة في الكوخ 😢";
+
+    alertEl.textContent =
+    "انتظار هدية من المتابعين...";
+
+    imgEl.src = defaultCow;
+
+    timer = null;
+}
+
+function triggerReaction(giftKey) {
+
+    const gift = gifts[giftKey];
+
+    if (!gift) return;
+
+    if (timer) {
+        clearTimeout(timer);
+    }
+
+    statusEl.textContent = gift.reaction;
+
+    alertEl.textContent =
+    "شكراً على هدية: " + gift.name + "! ✨";
+
+    imgEl.src = gift.image;
+
+    timer = setTimeout(resetGame, 2000);
+}
+
 </script>
 
 </body>
 </html>
+"""
+
+display(HTML(html_code))
